@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 'Capture' | Nothing Incubator Submission</title>
+    <meta name="description"
+        content="Project Capture: Ambient wearable memory device (pendant & ring) with on-device AI triage and phone-based curation. Nothing Incubator concept submission." />
+    <meta name="keywords"
+        content="Nothing, Capture, wearable, lifelogging, AI curation, ambient journal, pendant, ring" />
+    <meta name="author" content="Project Capture Team" />
+    <meta property="og:title" content="Project Capture | Nothing Incubator" />
+    <meta property="og:description"
+        content="Reclaiming your moments. An ambient journal that remembers for you, so you can live more." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="theme-color" content="#111111" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111111;
+            color: #EAEAEA;
+        }
+
+        .dot-matrix-bg {
+            background-image: radial-gradient(#333333 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+
+        .card {
+            background-color: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        .nothing-font {
+            font-family: monospace;
+        }
+
+        .flow-arrow::after {
+            content: '→';
+            color: #FC913A;
+            font-size: 2rem;
+            margin: 0 1rem;
+        }
+
+        .flow-item:last-child .flow-arrow::after {
+            content: '';
+        }
+    </style>
+</head>
+
+<body class="dot-matrix-bg">
+
+    <!-- Sticky Navigation -->
+    <nav class="sticky top-0 z-40 backdrop-blur bg-black/70 border-b border-white/10" aria-label="Primary">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-14">
+            <a href="#top" class="font-black tracking-widest text-sm uppercase nothing-font">Capture</a>
+            <ul class="hidden md:flex space-x-6 text-sm text-gray-300">
+                <li><a href="#problem" class="hover:text-white">Problem</a></li>
+                <li><a href="#solution" class="hover:text-white">Solution</a></li>
+                <li><a href="#architecture" class="hover:text-white">Architecture</a></li>
+                <li><a href="#market" class="hover:text-white">Market</a></li>
+                <li><a href="#business" class="hover:text-white">Business</a></li>
+                <li><a href="#privacy" class="hover:text-white">Privacy</a></li>
+                <li><a href="#roadmap" class="hover:text-white">Roadmap</a></li>
+                <li><a href="#download" class="hover:text-white">Deck</a></li>
+            </ul>
+            <a href="#download"
+                class="md:inline-block text-xs font-semibold px-4 py-2 rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-black hover:from-red-500 hover:to-orange-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500">Get
+                Deck</a>
+        </div>
+    </nav>
+
+    <div id="top" class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black uppercase nothing-font tracking-widest">Project: Capture</h1>
+            <p class="text-lg md:text-xl text-gray-400 mt-2">Reclaiming Your Moments. Making Tech Fun Again.</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="solution">
+
+            <!-- Problem / Insight -->
+            <section id="problem" class="card rounded-xl shadow-2xl p-6 lg:col-span-3" aria-labelledby="problem-title">
+                <h2 id="problem-title" class="text-2xl font-bold mb-4 text-center">The Paradox of Modern Memory</h2>
+                <p class="text-gray-300 text-center max-w-4xl mx-auto">We capture billions of moments, yet in doing so
+                    we step out of them— interrupting presence with framing, filtering, and reframing. The result: an
+                    overwhelming, unstructured archive where meaningful memories are diluted by noise. Social capture
+                    = performative; phone capture = friction; manual journaling = unsustainable.
+                    <strong>Capture</strong>
+                    reframes memory as <em>ambiently acquired, intelligently distilled, emotionally resurfaced</em>.</p>
+                <div class="mt-6 grid sm:grid-cols-3 gap-4 text-center">
+                    <div class="p-4 bg-white/5 rounded-lg">
+                        <p class="text-3xl font-black text-orange-400 mb-1">92%</p>
+                        <p class="text-xs text-gray-400 tracking-wide">Users overwhelmed by photo backlog (est.)</p>
+                    </div>
+                    <div class="p-4 bg-white/5 rounded-lg">
+                        <p class="text-3xl font-black text-red-500 mb-1"><span aria-hidden="true">⌛</span> 0</p>
+                        <p class="text-xs text-gray-400 tracking-wide">Time spent curating daily memories intentionally
+                        </p>
+                    </div>
+                    <div class="p-4 bg-white/5 rounded-lg">
+                        <p class="text-3xl font-black text-yellow-400 mb-1">5×</p>
+                        <p class="text-xs text-gray-400 tracking-wide">Increase in passive capture hardware interest</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="card rounded-xl shadow-2xl p-6" aria-labelledby="forms-title">
+                <h3 class="text-xl font-bold mb-4 text-center">Two Forms, One Philosophy</h3>
+                <div class="flex justify-around items-center h-full">
+                    <div class="text-center">
+                        <p class="text-6xl mb-2">⚬</p>
+                        <p class="font-bold">The Pendant</p>
+                        <p class="text-xs text-gray-400">Minimalist & stylish</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-6xl mb-2">💍</p>
+                        <p class="font-bold">The Ring</p>
+                        <p class="text-xs text-gray-400">The peak of discretion</p>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-400 mt-4 text-center">Designed as personal jewelry, not a gadget. It blends
+                    in, so your memories stand out.</p>
+            </div>
+
+            <div class="card rounded-xl shadow-2xl p-6 lg:col-span-2" aria-labelledby="journey-title">
+                <h3 class="text-xl font-bold mb-4 text-center">How It Works: A Seamless Journey</h3>
+                <div class="flex flex-col md:flex-row justify-around items-center text-center h-full">
+                    <div class="flow-item flex items-center mb-4 md:mb-0">
+                        <div class="text-center">
+                            <p class="text-4xl"> indossare </p>
+                            <p class="font-semibold mt-1">Wear</p>
+                        </div>
+                        <div class="flow-arrow hidden md:block"></div>
+                    </div>
+                    <div class="flow-item flex items-center mb-4 md:mb-0">
+                        <div class="text-center">
+                            <p class="text-4xl"> vivere </p>
+                            <p class="font-semibold mt-1">Live</p>
+                        </div>
+                        <div class="flow-arrow hidden md:block"></div>
+                    </div>
+                    <div class="flow-item flex items-center mb-4 md:mb-0">
+                        <div class="text-center">
+                            <p class="text-4xl">⚡️</p>
+                            <p class="font-semibold mt-1">Charge & Sync</p>
+                        </div>
+                        <div class="flow-arrow hidden md:block"></div>
+                    </div>
+                    <div class="flow-item flex items-center">
+                        <div class="text-center">
+                            <p class="text-4xl">📱</p>
+                            <p class="font-semibold mt-1">Enjoy</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="card rounded-xl shadow-2xl p-6 lg:col-span-3" aria-labelledby="ai-engine-title">
+                <h3 id="ai-engine-title" class="text-xl font-bold mb-4 text-center">The 'Moments' AI Engine: From Data
+                    to Emotion</h3>
+                <div class="flex flex-col md:flex-row justify-around items-start mt-6 text-center">
+                    <div class="w-full md:w-1/2 p-4">
+                        <h4 class="text-lg font-semibold text-orange-400">Stage 1: The 'Sieve'</h4>
+                        <p class="font-bold text-2xl my-2">On-Device Triage</p>
+                        <p class="text-gray-400">Low-power ML (TinyML) runs inference every few frames: discards blur,
+                            obstructed, pockets, duplicates. Only <strong>candidate moments</strong> survive → ~70%
+                            bandwidth & energy savings.</p>
+                    </div>
+                    <div
+                        class="w-full md:w-1/2 p-4 border-t-2 md:border-t-0 md:border-l-2 border-dashed border-gray-600">
+                        <h4 class="text-lg font-semibold text-red-500">Stage 2: The 'Curator'</h4>
+                        <p class="font-bold text-2xl my-2">On-Phone Intelligence</p>
+                        <p class="text-gray-400">On-device embeddings + temporal clustering → event packets. Saliency,
+                            facial sentiment, audio vibe scoring rank highlights. Daily narrative auto-generated;
+                            nothing leaves your device by default.</p>
+                    </div>
+                </div>
+                <div class="mt-8 grid md:grid-cols-4 gap-4 text-center text-xs">
+                    <div class="p-3 bg-white/5 rounded-md">
+                        <p class="font-semibold mb-1">Edge Privacy</p>
+                        <p class="text-gray-400">Default local processing; opt-in encrypted cloud vault.</p>
+                    </div>
+                    <div class="p-3 bg-white/5 rounded-md">
+                        <p class="font-semibold mb-1">Energy Aware</p>
+                        <p class="text-gray-400">Dynamic FPS + ambient light gating extends battery.</p>
+                    </div>
+                    <div class="p-3 bg-white/5 rounded-md">
+                        <p class="font-semibold mb-1">Context Tags</p>
+                        <p class="text-gray-400">Location fuzzing + activity inference (walk / meal / social).</p>
+                    </div>
+                    <div class="p-3 bg-white/5 rounded-md">
+                        <p class="font-semibold mb-1">Emotional Recall</p>
+                        <p class="text-gray-400">Daily digest surfaces 5–8 highlight frames + micro-story.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Architecture Overview -->
+            <section id="architecture" class="card rounded-xl shadow-2xl p-6 lg:col-span-3"
+                aria-labelledby="arch-title">
+                <h3 id="arch-title" class="text-xl font-bold mb-4 text-center">System Architecture (v0.9 Concept)</h3>
+                <div class="grid md:grid-cols-5 gap-4 text-sm">
+                    <div class="p-4 bg-white/5 rounded-lg col-span-1 text-center">
+                        <p class="font-bold mb-1">Wearable</p>
+                        <p class="text-gray-400">CMOS sensor, low-power MCU, BLE, 8GB eMMC, IMU.</p>
+                    </div>
+                    <div class="flex items-center justify-center" aria-hidden="true">➡️</div>
+                    <div class="p-4 bg-white/5 rounded-lg col-span-1 text-center">
+                        <p class="font-bold mb-1">BLE Sync</p>
+                        <p class="text-gray-400">Batch transfer during charging window / low-distraction.</p>
+                    </div>
+                    <div class="flex items-center justify-center" aria-hidden="true">➡️</div>
+                    <div class="p-4 bg-white/5 rounded-lg col-span-1 text-center">
+                        <p class="font-bold mb-1">Phone AI</p>
+                        <p class="text-gray-400">Clustering + ranking → narrative JSON & highlight set.</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex items-center justify-center" aria-hidden="true">↕️</div>
+                    <div class="p-4 bg-white/5 rounded-lg col-span-2 md:col-span-5 text-center">
+                        <p class="font-bold mb-1">Optional Cloud (E2EE)</p>
+                        <p class="text-gray-400">Encrypted backup, cross-device recall, model improvement via
+                            <em>federated learning</em> (opt-in).</p>
+                    </div>
+                </div>
+            </section>
+
+            <div id="market" class="card rounded-xl shadow-2xl p-6 md:col-span-2" aria-labelledby="market-title">
+                <h3 class="text-xl font-bold mb-2 text-center">The Wearable Tech Market is Exploding</h3>
+                <p class="text-sm text-gray-400 text-center mb-4">Projected market size (in Billions USD). 'Capture' is
+                    positioned to ride this wave of growth.</p>
+                <div class="chart-container">
+                    <canvas id="marketGrowthChart"></canvas>
+                </div>
+                <div class="mt-6 grid grid-cols-3 gap-3 text-center text-xs">
+                    <div class="p-3 bg-white/5 rounded-md">
+                        <p class="font-black text-lg text-orange-400">$186B</p>
+                        <p class="text-gray-400">TAM 2030 (wearables)</p>
+                    </div>
+                    <div class="p-3 bg-white/5 rounded-md">
+                        <p class="font-black text-lg text-red-500">$24B</p>
+                        <p class="text-gray-400">SAM (camera / memory)</p>
+                    </div>
+                    <div class="p-3 bg-white/5 rounded-md">
+                        <p class="font-black text-lg text-yellow-400">$2.1B</p>
+                        <p class="text-gray-400">SOM (3yr focus)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="business" class="card rounded-xl shadow-2xl p-6" aria-labelledby="business-title">
+                <h3 id="business-title" class="text-xl font-bold mb-2 text-center">The Business Case</h3>
+                <p class="text-sm text-gray-400 text-center mb-6">High-margin hardware + recurring software value
+                    unlock.</p>
+                <div class="space-y-6 text-center">
+                    <div>
+                        <p class="text-5xl font-black text-yellow-400">$299</p>
+                        <p class="text-gray-300 font-semibold">Launch MSRP (Pendant)</p>
+                    </div>
+                    <div>
+                        <p class="text-5xl font-black text-orange-400">81.8%</p>
+                        <p class="text-gray-300 font-semibold">Target Gross Margin (blended)</p>
+                    </div>
+                    <div>
+                        <p class="text-5xl font-black text-red-500">$89.7M</p>
+                        <p class="text-gray-300 font-semibold">Projected Year 3 Revenue</p>
+                    </div>
+                </div>
+                <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                    <div class="p-3 bg-white/5 rounded-md">
+                        <p class="font-semibold mb-1">Revenue Mix</p>
+                        <p class="text-gray-400">70% hardware year 1 → 45% year 3 as services grow.</p>
+                    </div>
+                    <div class="p-3 bg-white/5 rounded-md">
+                        <p class="font-semibold mb-1">Software (Opt-in)</p>
+                        <p class="text-gray-400">$4.99/mo premium: deeper recall, multi-device sync, advanced search.
+                        </p>
+                    </div>
+                    <div class="p-3 bg-white/5 rounded-md">
+                        <p class="font-semibold mb-1">Upsell Path</p>
+                        <p class="text-gray-400">Ring form factor, accessories, family sharing.</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="card rounded-xl shadow-2xl p-6 lg:col-span-3" aria-labelledby="competitive-title">
+                <h3 id="competitive-title" class="text-xl font-bold mb-2 text-center">Why 'Capture' Wins: Learning From
+                    The Past</h3>
+                <p class="text-sm text-gray-400 text-center mb-4">Strategic differentiation vs prior lifelogging
+                    attempts.</p>
+                <div class="chart-container h-[400px] max-h-[500px]">
+                    <canvas id="competitiveChart" aria-label="Competitive feature radar" role="img"></canvas>
+                </div>
+                <ul class="mt-6 grid md:grid-cols-5 gap-3 text-[10px] md:text-xs text-gray-300">
+                    <li class="bg-white/5 p-2 rounded">Jewelry-first industrial design reduces social friction.</li>
+                    <li class="bg-white/5 p-2 rounded">Edge-first AI pipeline preserves privacy.</li>
+                    <li class="bg-white/5 p-2 rounded">Narrative digest solves curation overload.</li>
+                    <li class="bg-white/5 p-2 rounded">Optional cloud = trust & compliance flexibility.</li>
+                    <li class="bg-white/5 p-2 rounded">Modular hardware roadmap (sensor + ring ecosystem).</li>
+                </ul>
+            </section>
+
+            <!-- Privacy & Ethics -->
+            <section id="privacy" class="card rounded-xl shadow-2xl p-6 md:col-span-2" aria-labelledby="privacy-title">
+                <h3 id="privacy-title" class="text-xl font-bold mb-2 text-center">Privacy & Ethical Guardrails</h3>
+                <ul class="text-sm text-gray-300 space-y-3 list-disc list-inside">
+                    <li><strong>Informed Presence:</strong> Subtle LED cue indicates active capture; configurable
+                        transparency levels.</li>
+                    <li><strong>On-Device Default:</strong> No raw frames leave device/phone unless user opts into
+                        encrypted vault.</li>
+                    <li><strong>Face & Bystander Respect:</strong> Automatic face-blur for non-recurrent faces in
+                        sharable exports.</li>
+                    <li><strong>Data Minimization:</strong> Retain only ranked highlight frames + compressed context
+                        unless persisted.</li>
+                    <li><strong>Federated Learning:</strong> Model improvement uses differential privacy (opt-in).</li>
+                </ul>
+            </section>
+
+            <!-- Roadmap -->
+            <section id="roadmap" class="card rounded-xl shadow-2xl p-6" aria-labelledby="roadmap-title">
+                <h3 id="roadmap-title" class="text-xl font-bold mb-2 text-center">Roadmap (Indicative)</h3>
+                <ol class="relative border-l border-gray-700 ml-4 text-sm">
+                    <li class="mb-6 ml-4">
+                        <div class="absolute w-3 h-3 bg-orange-500 rounded-full -left-1.5 top-1"></div>
+                        <p class="font-semibold">Q1: Feasibility</p>
+                        <p class="text-gray-400">Sensor + MCU eval, TinyML triage prototype (precision >85%).</p>
+                    </li>
+                    <li class="mb-6 ml-4">
+                        <div class="absolute w-3 h-3 bg-red-500 rounded-full -left-1.5 top-1"></div>
+                        <p class="font-semibold">Q2: EVT</p>
+                        <p class="text-gray-400">Industrial design iteration, BLE sync reliability, clustering baseline.
+                        </p>
+                    </li>
+                    <li class="mb-6 ml-4">
+                        <div class="absolute w-3 h-3 bg-yellow-400 rounded-full -left-1.5 top-1"></div>
+                        <p class="font-semibold">Q3: DVT / Beta</p>
+                        <p class="text-gray-400">Private beta (N=300), narrative digest refinement, privacy audits.</p>
+                    </li>
+                    <li class="ml-4">
+                        <div class="absolute w-3 h-3 bg-white rounded-full -left-1.5 top-1"></div>
+                        <p class="font-semibold">Q4: Launch</p>
+                        <p class="text-gray-400">Accessory ecosystem, premium subscription v1, retail partnerships.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Download / Call To Action -->
+            <section id="download" class="card rounded-xl shadow-2xl p-6 lg:col-span-3 text-center"
+                aria-labelledby="download-title">
+                <h3 id="download-title" class="text-xl font-bold mb-4">Download the Concept Deck</h3>
+                <p class="text-gray-400 text-sm max-w-2xl mx-auto mb-6">Dive deeper into component cost modeling,
+                    detailed financial projections, risk mitigation, and user research synthesis in the full PDF deck.
+                </p>
+                <a href="Nothing Incubator_ Capture Idea Elaboration.pdf" download
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-black font-semibold tracking-wide shadow-lg hover:from-red-500 hover:to-orange-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500">
+                    <span aria-hidden="true">⬇️</span> Get PDF Deck
+                </a>
+                <p class="text-[10px] text-gray-500 mt-4">File: ~ (see workspace) | Updated concept version</p>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-12">
+            <p class="text-gray-500 text-sm">A concept for the Nothing Incubator. &copy; <span id="year"></span> Capture
+                Team.</p>
+            <p class="text-[10px] text-gray-600 mt-2">All projections illustrative & subject to refinement.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Dynamic year
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // Smooth scroll for internal nav
+            document.querySelectorAll('a[href^="#"]').forEach(a => {
+                a.addEventListener('click', e => {
+                    const targetId = a.getAttribute('href').substring(1);
+                    const target = document.getElementById(targetId);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+            const FONT_COLOR = '#EAEAEA';
+            const GRID_COLOR = 'rgba(255, 255, 255, 0.1)';
+            const PALETTE = {
+                red: '#FF4E50',
+                orange: '#FC913A',
+                yellow: '#F9D423',
+            };
+
+            function wrapLabel(label) {
+                const maxLength = 16;
+                if (typeof label !== 'string' || label.length <= maxLength) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    if ((currentLine + word).length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                }
+                lines.push(currentLine.trim());
+                return lines.filter(line => line.length > 0);
+            }
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                }
+                return label;
+            };
+
+            const marketGrowthCtx = document.getElementById('marketGrowthChart').getContext('2d');
+            new Chart(marketGrowthCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2024', '2025', '2026', '2027', '2028', '2029', '2030'],
+                    datasets: [{
+                        label: 'Market Size ($B)',
+                        data: [84.2, 95.6, 108.6, 123.4, 140.2, 161.5, 186.14],
+                        backgroundColor: 'rgba(255, 78, 80, 0.2)',
+                        borderColor: PALETTE.red,
+                        tension: 0.4,
+                        fill: true,
+                        pointRadius: 3,
+                        pointHoverRadius: 5,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            grid: { color: GRID_COLOR },
+                            ticks: {
+                                color: FONT_COLOR,
+                                callback: function (value) {
+                                    return '$' + value + 'B';
+                                }
+                            }
+                        },
+                        x: {
+                            grid: { color: GRID_COLOR },
+                            ticks: { color: FONT_COLOR }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: (tooltipItems) => `Year: ${tooltipItems[0].label}`
+                            }
+                        }
+                    }
+                }
+            });
+
+            const competitiveCtx = document.getElementById('competitiveChart').getContext('2d');
+            new Chart(competitiveCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Design & Aesthetics', 'AI Curation', 'User Value', 'Privacy Model', 'Ecosystem'],
+                    datasets: [
+                        {
+                            label: 'Project \'Capture\'',
+                            data: [9, 9.5, 9, 9, 8],
+                            borderColor: PALETTE.red,
+                            backgroundColor: 'rgba(255, 78, 80, 0.2)',
+                            pointBackgroundColor: PALETTE.red,
+                            pointRadius: 3
+                        },
+                        {
+                            label: 'Google Clips',
+                            data: [5, 4, 3, 7, 4],
+                            borderColor: PALETTE.orange,
+                            backgroundColor: 'rgba(252, 145, 58, 0.2)',
+                            pointBackgroundColor: PALETTE.orange,
+                            pointRadius: 3
+                        },
+                        {
+                            label: 'Narrative Clip',
+                            data: [3, 1, 2, 3, 2],
+                            borderColor: PALETTE.yellow,
+                            backgroundColor: 'rgba(249, 212, 35, 0.2)',
+                            pointBackgroundColor: PALETTE.yellow,
+                            pointRadius: 3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: GRID_COLOR },
+                            grid: { color: GRID_COLOR },
+                            pointLabels: {
+                                color: FONT_COLOR,
+                                font: {
+                                    size: 12
+                                }
+                            },
+                            ticks: {
+                                color: FONT_COLOR,
+                                backdropColor: 'rgba(0,0,0,0)',
+                                stepSize: 2
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 10
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                color: FONT_COLOR
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
